@@ -1,11 +1,10 @@
-# Java WebServer — Threading Models
+# Java WebServer: Threading Models
 
 A hands-on learning project that implements the same TCP echo server in three progressively more scalable threading models, and benchmarks them with Apache JMeter.
 
 ---
 
 ## Project Structure
-
 ```
 Webserver/
 ├── SingleThreaded/
