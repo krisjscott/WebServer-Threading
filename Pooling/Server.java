@@ -9,7 +9,7 @@ import java.util.concurrent.Executors;
 
 
 public class Server {
-    ExecutorService threadPool = Executors.newCachedThreadPool();
+    ExecutorService threadPool;
 
    public Server(int pool){
        this.threadPool = Executors.newFixedThreadPool(pool);
@@ -39,9 +39,11 @@ public class Server {
                 server.threadPool.execute(() -> {
                     try {
                         server.handleClient(acceptedSocket);
+
                     } catch (IOException e) {
                         throw new RuntimeException(e);
                     }
+
                 });
             }
         } catch (Exception e) {

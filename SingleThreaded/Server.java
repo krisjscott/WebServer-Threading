@@ -6,34 +6,31 @@ import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.nio.Buffer;
-
-import static java.net.Socket.*;
 
 public class Server
 {
 
     public void run() throws IOException {
         int port = 8080;
-        ServerSocket Socket;
-        Socket = new ServerSocket(port);
-        Socket.setSoTimeout(10000);
+        ServerSocket serverSocket = new ServerSocket(port);
+        serverSocket.setSoTimeout(10000);
         while(true){
             try{
                 System.out.println("Server is listening on port "+port);
-                Socket acceptedConnection = Socket.accept();
+                Socket acceptedConnection = serverSocket.accept();
 
                 System.out.println("Connection accepted on "+ acceptedConnection);
-                PrintWriter toClient = new PrintWriter(acceptedConnection.toString());
+                PrintWriter toClient = new PrintWriter(acceptedConnection.getOutputStream(), true);
                 BufferedReader fromClient = new BufferedReader(new InputStreamReader(acceptedConnection.getInputStream()));
                 toClient.println("Hello from the server");
                 toClient.close();
                 fromClient.close();
-                Socket.close();
+                acceptedConnection.close();
             }
             catch(IOException ex){
                 ex.printStackTrace();
             }
+
         }
     }
 
